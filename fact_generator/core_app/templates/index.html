@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Year Fact Generator</title>
+</head>
+<body>
+    <h1>Random Fact Generator</h1>
+    <p>Enter a year (e.g., your birth year) to get a fun fact about it!</p>
+    
+    <form method="POST" action="{{ url_for('name.generate_fact') }}">
+        <label for="year">Enter Year:</label>
+        <input type="number" id="year" name="year" min="1900" max="2050" required>
+        <button type="submit">Get Fact</button>
+    </form>
+    
+    {% if fact %}
+    <hr>
+    <h2>Fact for {{ input_year }}:</h2>
+    <p>{{ fact | safe }}</p> 
+    {% endif %}
+    
+</body>
+</html>
